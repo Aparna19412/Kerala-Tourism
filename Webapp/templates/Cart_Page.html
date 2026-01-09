@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page</title>
+
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1f1f1f;
+            color: white;
+        }
+
+        img {
+            width: 70px;
+            height: auto;
+        }
+
+        .remove-btn {
+            padding: 10px 15px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-box {
+            width: 300px;
+            margin-top: 30px;
+            float: right;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background: white;
+        }
+
+        .cart-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1d3557;
+            color: white;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 style="text-align: center;">Your Cart</h2>
+<form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Place Name</th>
+                <th>Package Prize</th>
+                <th>Number of Person</th>
+
+                <th>Subtotal</th>
+                <th>Image</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for i in places %}
+            <tr>
+                <td>{{i.Name_User}}</td>
+            <td>{{i.Name_Place}}</td>
+<!--            <td>{{i.Product_Name}}</td>-->
+            <td>{{i.Prize_Package}}</td>
+            <td>{{i.Number_Person}}</td>
+            <td>{{i.Prize_Total}}</td>
+                 <td>
+                              <img src="{{i.Cover_Image.url}}" alt="place_images">
+                          </td>
+<!--            <td>{{i.P}}</td>-->
+                <td>
+    <a href="{% url 'remove_cart' i.id %}">
+        <button type="button" class="remove-btn">Remove</button>
+    </a>
+</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+<!--    <button type="submit" class="checkout-btn">Update Cart</button>-->
+
+</form>
+<!-- CART TOTALS BOX -->
+<div class="cart-box">
+    <h3>Cart Totals</h3>
+
+    <p>Subtotal: <b>{{sub_total}}</b></p>
+    <p>Travel Charge: <b>{{travel_charge}}</b></p>
+
+<!--    <p>Delivery: <b>{{delivery_charge}}</b></p>-->
+<!--    <p>Discount: <b>₹100</b></p>-->
+
+    <hr>
+
+    <p><b>Total: {{total_amount}}</b></p>
+    <table>
+        <tr>
+             <td>
+                <a href="{% url 'checkout' %}">
+                    <button type="submit">Proceed to Checkout</button>
+                </a></td>
+        </tr>
+    </table>
+
+<!--    <button class="checkout-btn">Proceed to Checkout</button>-->
+</div>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+     {% for i in messages %}
+          {% if i.tags == 'success' %}
+               <script>
+                   swal('{{i}}','','success')
+               </script>
+          {% elif i.tags == 'warning' %}
+               <script>
+                   swal('{{i}}','','warning')
+               </script>
+          {% elif i.tags == 'info' %}
+               <script>
+                   swal('{{i}}','','info')
+               </script>
+          {% else %}
+               <script>
+                   swal('{{i}}','','error')
+               </script>
+          {% endif %}
+     {% endfor %}
+{% endif %}
+
+</body>
+</html>

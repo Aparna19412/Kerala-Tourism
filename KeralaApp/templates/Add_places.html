@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+   <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+<div class="form-container">
+  <h1>Add a new Place ...!</h1>
+
+  <form method="post" action="{% url 'save_place' %}"  enctype="multipart/form-data">
+      {% csrf_token %}
+    <label for="name">District Name</label>
+    <input type="text" id="name" name="dis_name" placeholder="Name">
+
+    <label for="place">Place Name</label>
+    <input type="text" id="place" name="p_name" placeholder="place"  >
+
+        <label for="placeCategory">Select Category</label>
+<select  class="form-control" id="PlaceCategory" name="placeCategory" >
+
+<!--    <option selected>Select Nearby Places</option>-->
+
+    <option selected>Select Category</option>
+    {% for i in categories %}
+        <option value="{{ i.Category_Name }}">{{ i.Category_Name }}</option>
+    {% endfor %}
+</select>
+
+
+<!--    <option value="beach">Beach</option>-->
+<!--    <option value="street">Street</option>-->
+<!--    <option value="history">Historical Places</option>-->
+<!--    <option value="hill">Hill Stations</option>-->
+<!--    <option value="water">Waterfalls</option>-->
+<!--    <option value="fort">Forts</option>-->
+<!--    <option value="temples">Temples</option>-->
+<!--    <option value="mosque">Mosques</option>-->
+<!--    <option value="dam">Dams</option>-->
+<!--    <option value="church">Churches</option>-->
+<!--    <option value="park">Parks</option>-->
+<!--    <option value="culture">Cultural Events</option>-->
+
+
+<!--  </select>-->
+
+<!--    <label for="place">Location</label>-->
+<!--    <input type="text" id="Place" name="com_place" placeholder="Location" required>-->
+
+<!--    <label for="Place">Place</label>-->
+<!--    <input type="text" id="Place" name="us_place" placeholder="Place" >-->
+<!--       <label for="material">size</label>-->
+<!--    <input type="text" id="materIal" name="d_material" placeholder="Material"  >-->
+
+    <label for="desc">Description</label>
+    <textarea id="desc" name="p_des" rows="3" placeholder="Description"></textarea>
+
+      <label for="prize">Package Prize</label>
+    <input type="number" id="prize" name="p_price" placeholder="Prize"  >
+
+
+
+<!--      <label for="Quantity">Quantity</label>-->
+<!--    <input type="number" id="quantity" name="d_quantity" placeholder="Quantity"  >-->
+
+      <label for="image">Cover Image</label>
+    <input type="file" id="image" name="p_profile" placeholder="Upload profile image"  >
+
+
+
+
+    <button type="submit">Submit</button>
+
+
+
+
+  </form>
+</div>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+     {% for i in messages %}
+          {% if i.tags == 'success' %}
+               <script>
+                   swal('{{i}}','','success')
+               </script>
+          {% elif i.tags == 'warning' %}
+               <script>
+                   swal('{{i}}','','warning')
+               </script>
+          {% elif i.tags == 'info' %}
+               <script>
+                   swal('{{i}}','','info')
+               </script>
+          {% else %}
+               <script>
+                   swal('{{i}}','','error')
+               </script>
+          {% endif %}
+     {% endfor %}
+{% endif %}
+
+</body>
+</html>
+{% endblock %}

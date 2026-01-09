@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ place.Place_Name }} | Kerala Tourism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'web/assets/css/bootstrap.min.css' %}">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f8;
+            padding: 60px 20px;
+        }
+
+        .place-container {
+            background: #ffffff;
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .place-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .place-image img {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .place-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .place-title::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #f39c12;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .place-category {
+            color: #f39c12;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 18px;
+            letter-spacing: 1px;
+        }
+
+        .place-district {
+            font-size: 22px;
+            font-weight: 500;
+            margin: 12px 0 20px;
+        }
+
+        .place-description {
+            color: #000;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .visit-btn {
+            background: #f39c12;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .visit-btn:hover {
+            background: #d8890b;
+        }
+
+        .map-section {
+            margin-top: 60px;
+        }
+
+        .map-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 14px;
+            border: none;
+        }
+
+        @media(max-width: 900px) {
+            .place-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .visit-btn {
+    display: inline-block;
+    background: #f39c12;
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.visit-btn:hover {
+    background: #d8890b;
+    color: #fff;
+}
+        /* TOUR PACKAGE SECTION */
+.tour-package {
+    max-width: 500px;
+    margin: 60px auto 0;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.tour-package h3 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.tour-package h3::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: #f39c12;
+    display: block;
+    margin: 10px auto 0;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.package-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: #f39c12;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.package-btn:hover {
+    background: #d8890b;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="place-container">
+
+    <!-- PLACE DETAILS -->
+    <div class="place-grid">
+
+        <!-- IMAGE -->
+        <div class="place-image">
+            <img src="{{ place.Cover_Image.url }}" alt="{{ place.Place_Name }}">
+        </div>
+
+        <!-- DETAILS -->
+        <div>
+            <h1 class="place-title">{{ place.Place_Name }}</h1>
+
+            <div class="place-category">{{ place.Category }}</div>
+            <div class="place-district">{{ place.District_Name }}, Kerala</div>
+
+            <p class="place-description">
+                {{ place.Description }}
+            </p>
+
+            <button class="visit-btn">
+                Plan Your Visit
+            </button>
+        </div>
+    </div>
+
+    <!-- GOOGLE MAP -->
+   <a
+  href="https://www.google.com/maps/search/?api=1&query={{ place.Place_Name }} {{ place.District_Name }} Kerala"
+  target="_blank"
+  class="visit-btn"
+>
+  View on Google Map
+</a><br><br>
+    <!-- TOUR PACKAGE SECTION -->
+<div class="tour-package">
+    <h3>Tour Package</h3>
+    {% if request.session.User_Name %}
+
+    <form method="post" action="{% url 'save_cart' %}">
+        {% csrf_token %}
+        <div class="form-group" style="display:none">
+            <!--        <div class="form-group">-->
+            <label>User Name</label>
+            <input type="text" name="User_Name" value="{{request.session.User_Name}}" placeholder="Enter your name" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Place Name</label>
+            <input type="text" name="place_name" value="{{ place.Place_Name }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Package Price (₹)</label>
+            <input type="number" id="package_price" name="package" placeholder="Enter package price" value="{{place.Package_Prize}}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Persons</label>
+            <input type="number" id="persons" name="members" min="1" value="1" required>
+        </div>
+         <div class="form-group">
+            <label>Total Price (₹)</label>
+            <input type="number" id="total_price"  name="t_price" placeholder="Total price" value="" required>
+        </div>
+
+        <button type="submit" class="package-btn">
+            Book Tour Package
+        </button>
+    </form>
+    {% else %}
+           <a href="{% url 'sign_in' %}">Please Login to Show Package Available..!</a>
+    {% endif %}
+</div>
+
+
+
+</div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <script>
+        $(document).ready(function(){
+            $("#persons").change(function(){
+                x=document.getElementById("persons").value;
+                y=document.getElementById("package_price").value;
+                result=x*y;
+                document.getElementById("total_price").value=result;
+            })
+        })
+    </script>
+
+
+</body>
+</html>

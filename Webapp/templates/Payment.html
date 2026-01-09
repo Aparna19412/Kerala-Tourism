@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Now Button</title>
+
+    <style>
+        .pay-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #2e2e2e, #000);
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            gap: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.4);
+            transition: 0.3s ease-in-out;
+        }
+
+        .pay-btn:hover {
+            background: #ff3c3c;
+            transform: translateY(-2px);
+            box-shadow: 0px 6px 14px rgba(0,0,0,0.5);
+        }
+
+        .pay-icon {
+            width: 26px;
+            height: 26px;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <form>
+             <button type="submit" class="pay-btn" id="payBtn">
+            <img src="https://cdn-icons-png.flaticon.com/512/891/891407.png" class="pay-icon">
+            Pay Now
+        </button>
+        </form>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"
+    data-key="rzp_test_0ib0jPwwZ7I1lT"
+    data-amount="{{payy_str}}"
+    data-currency="INR"
+    data-order_id="{{payment.order_id}}"
+    data-buttontext=""
+    data-name="GoodHarvest"
+    data-description="Your description"
+    data-image=""
+    data-prefill.name="abc"
+    data-prefill.email="abc@gmail.com"
+    data-theme.color="#002f8c"
+ >
+</script>
+    </div>
+
+</body>
+</html>

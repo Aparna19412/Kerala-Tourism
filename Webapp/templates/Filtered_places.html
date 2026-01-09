@@ -1,0 +1,497 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+
+  <head>
+    <title>Places in Kerala</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,700,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'dashboard/fonts/icomoon/style.css' %}">
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/jquery.fancybox.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/fonts/flaticon/font/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/aos.css' %}">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
+     <style>
+          /* ✅ THIS LINE REMOVES THE DOT */
+.navbar,
+.navbar li {
+    list-style-type: none !important;
+}
+   .navbar,
+.navbar li {
+    list-style: none !important;
+}
+
+.navbar li a {
+    color: #000 !important;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar li a:hover {
+    color: orange !important;
+}
+   .site-logo img {
+    height: 120px;
+    width: auto;
+}
+     </style>
+
+  </head>
+
+  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+
+    <div class="site-wrap" id="home-section">
+
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close mt-3">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body"></div>
+      </div>
+
+
+
+       <header class="site-navbar site-navbar-target" role="banner">
+
+        <div class="container">
+          <div class="row align-items-center position-relative">
+
+
+
+            <div class="col-3 ">
+              <div class="site-logo">
+  <a href="{% url 'home_temp' %}" class="logo">
+    <img src="{% static 'dashboard/images/timages.png' %}" alt="Logo">
+  </a>
+                <div class="col-9 text-right">
+
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+            </div>
+
+
+            <div class="col-9  text-right">
+
+
+              <span class="d-inline-block d-lg-none"><a href="#" class="text-white site-menu-toggle js-menu-toggle py-5 text-white"><span class="icon-menu h3 text-white"></span></a></span>
+
+
+
+              <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">
+              <ul class="navbar">
+    <li><a href="{% url 'home_temp' %}">Home</a></li>
+    <li><a href="{% url 'about_page' %}">About</a></li>
+
+    <li class="dropdown">
+        <a href="#">Trips ▾</a>
+        <ul class="dropdown-menu">
+          {% for i in categories %}
+          <li><a href="{% url 'filtered' place_category=i.Category_Name %}">{{i.Category_Name}}</a></li>
+          {% endfor %}
+<!--            <li><a href="#">Street</a></li>-->
+<!--            <li><a href="#">Historical Places</a></li>-->
+<!--            <li><a href="#">Hill Stations</a></li>-->
+<!--            <li><a href="#">Waterfalls</a></li>-->
+<!--            <li><a href="#">Forts</a></li>-->
+<!--            <li><a href="#">Temples</a></li>-->
+<!--            <li><a href="#">Mosques</a></li>-->
+<!--            <li><a href="#">Dams</a></li>-->
+<!--            <li><a href="#">Churches</a></li>-->
+<!--            <li><a href="#">Parks</a></li>-->
+<!--            <li><a href="#">Cultural Events</a></li>-->
+
+        </ul>
+    </li>
+                  <li class="dropdown">
+        <a href="#">Tastes ▾</a>
+        <ul class="dropdown-menu">
+          {% for i in foods %}
+          <li><a href="{% url 'taste' food_items=i.Category_Food %}">{{i.Category_Food}}</a></li>
+          {% endfor %}
+<!--            <li><a href="#">Street</a></li>-->
+<!--            <li><a href="#">Historical Places</a></li>-->
+<!--            <li><a href="#">Hill Stations</a></li>-->
+<!--            <li><a href="#">Waterfalls</a></li>-->
+<!--            <li><a href="#">Forts</a></li>-->
+<!--            <li><a href="#">Temples</a></li>-->
+<!--            <li><a href="#">Mosques</a></li>-->
+<!--            <li><a href="#">Dams</a></li>-->
+<!--            <li><a href="#">Churches</a></li>-->
+<!--            <li><a href="#">Parks</a></li>-->
+<!--            <li><a href="#">Cultural Events</a></li>-->
+
+        </ul>
+    </li>
+
+    <li><a href="{% url 'places' %}">Places</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+                {% if request.session.User_Name %}
+    <li><a href="{% url 'cart' %}" class="nav-link">Cart 🛒:({{cart_total}})</a></li>
+                {% endif %}
+</ul>
+ <div class="col-md-6">
+						<div class="right-element">
+                          {% if request.session.User_Name %}
+                          <a href="{% url 'logout' %}" class="user-account for-buy"><i
+									class=""></i><span>Welcome {{request.session.User_Name}} / Logout</span>
+                          </a>
+                          {% else %}
+
+
+							<a href="{% url 'sign_in' %}" class="user-account for-buy"><i
+									class="icon icon-user"></i><span>Login</span></a>
+                          {% endif %}
+
+
+
+<!--&lt;!&ndash;							<a href="#" class="cart for-buy"><i class="icon icon-clipboard"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;								<span>Cart:&ndash;&gt;-->
+<!--&lt;!&ndash;									</span></a>&ndash;&gt;-->
+
+
+<!--							<div class="action-menu">-->
+
+
+<!--							</div>-->
+
+<!--						</div>&lt;!&ndash;top-right&ndash;&gt;-->
+<!--					</div>-->
+
+                        </div></div>
+              </nav>
+            </div>
+
+
+          </div>
+        </div>
+
+      </header>
+
+<!--        <div class="container">-->
+<!--          <div class="row align-items-center position-relative">-->
+
+<!--            <div class="col-3 ">-->
+<!--              <div class="site-logo">-->
+<!--                <a href="index.html" class="font-weight-bold">-->
+<!--                  <img src="{% static 'dashboard/images/logo.png' %}" alt="Image" class="img-fluid">-->
+<!--                </a>-->
+<!--              </div>-->
+<!--            </div>-->
+
+<!--            <div class="col-9  text-right">-->
+
+
+<!--              <span class="d-inline-block d-lg-none"><a href="#" class="text-white site-menu-toggle js-menu-toggle py-5 text-white"><span class="icon-menu h3 text-white"></span></a></span>-->
+<!--               <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">-->
+<!--              <ul class="navbar">-->
+<!--    <li><a href="{% url 'home_temp' %}">Home</a></li>-->
+<!--    <li><a href="{% url 'about_page' %}">About</a></li>-->
+
+<!--    <li class="dropdown">-->
+<!--        <a href="#">Trips ▾</a>-->
+<!--        <ul class="dropdown-menu">-->
+<!--          {% for i in categories %}-->
+<!--          <li><a href="{% url 'filtered' place_category=i.Category_Name %}">{{i.Category_Name}}</a></li>-->
+<!--          {% endfor %}-->
+<!--&lt;!&ndash;            <li><a href="#">Street</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Historical Places</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Hill Stations</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Waterfalls</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Forts</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Temples</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Mosques</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Dams</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Churches</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Parks</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a href="#">Cultural Events</a></li>&ndash;&gt;-->
+
+<!--        </ul>-->
+<!--    </li>-->
+
+<!--    <li><a href="{% url 'places' %}">Places</a></li>-->
+<!--    <li><a href="{% url 'contact' %}">Contact</a></li>-->
+<!--    <li><a href="{% url 'cart' %}" class="nav-link">Cart 🛒:(0)</a></li>-->
+<!--</ul>-->
+<!-- <div class="col-md-6">-->
+<!--						<div class="right-element">-->
+<!--                          {% if request.session.User_Name %}-->
+<!--                          <a href="{% url 'logout' %}" class="user-account for-buy"><i-->
+<!--									class=""></i><span>Welcome {{request.session.User_Name}} / Logout</span>-->
+<!--                          </a>-->
+<!--                          {% else %}-->
+
+
+<!--							<a href="{% url 'sign_in' %}" class="user-account for-buy"><i-->
+<!--									class="icon icon-user"></i><span>Login</span></a>-->
+<!--                          {% endif %}-->
+
+
+
+<!--&lt;!&ndash;&lt;!&ndash;							<a href="#" class="cart for-buy"><i class="icon icon-clipboard"></i>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;								<span>Cart:&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;									</span></a>&ndash;&gt;&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;							<div class="action-menu">&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;							</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;						</div>&lt;!&ndash;top-right&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;					</div>&ndash;&gt;-->
+
+<!--                        </div></div>-->
+<!--              </nav>-->
+
+
+
+<!--&lt;!&ndash;              <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">&ndash;&gt;-->
+<!--&lt;!&ndash;                <ul class="site-menu main-menu js-clone-nav ml-auto ">&ndash;&gt;-->
+<!--&lt;!&ndash;                  <li><a href="{% url 'home_temp' %}" class="nav-link">Home</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;                  <li><a href="about.html" class="nav-link">About</a></li>&ndash;&gt;-->
+
+
+
+<!--&lt;!&ndash;&lt;!&ndash;                  <li class="active"><a href="trips.html" class="nav-link">Places</a></li>&ndash;&gt;&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                  <li><a href="blog.html" class="nav-link">Blog</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;                  <li><a href="contact.html" class="nav-link">Contact</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;                </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;              </nav>&ndash;&gt;-->
+<!--            </div>-->
+
+
+<!--          </div>-->
+<!--        </div>-->
+
+
+
+    <div class="ftco-blocks-cover-1">
+      <div class="site-section-cover overlay" style="background-image: url('{% static "dashboard/images/hero_1.jpg" %}">
+        <div class="container">
+          <div class="row align-items-center justify-content-center text-center">
+            <div class="col-md-5" data-aos="fade-up">
+              <h1 class="mb-3 text-white">Trips List</h1>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta veritatis in tenetur doloremque, maiores doloribus officia iste. Dolores.</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="site-section">
+
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-md-7">
+            <div class="heading-39101 mb-5">
+              <span class="backdrop text-center">Journey</span>
+              <span class="subtitle-39191">Journey</span>
+              <h3>Your Journey Starts Here</h3>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          {% for i in place %}
+          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
+            <div class="listing-item">
+              <div class="listing-image">
+                <img src="{{i.Cover_Image.url}}" alt="Image" class="img-fluid">
+              </div>
+              <div class="listing-item-content">
+                <a class="px-3 mb-3 category bg-primary" href="{% url 'single' place_id=i.id %}">More Details</a>
+                <h2 class="mb-1"><a href="trip-single.html">{{i.Place_Name}}</a></h2>
+              </div>
+            </div>
+<!--             <a class="view-more-btn" href="#">View More</a>-->
+          </div>
+          {% endfor %}
+
+<!--          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">-->
+<!--            <div class="listing-item">-->
+<!--              <div class="listing-image">-->
+<!--                <img src="{% static 'dashboard/images/img_2.jpg' %}" alt="Image" class="img-fluid">-->
+<!--              </div>-->
+<!--              <div class="listing-item-content">-->
+<!--                <a class="px-3 mb-3 category bg-primary" href="#">$390.00</a>-->
+<!--                <h2 class="mb-1"><a href="trip-single.html">Consectetur adipisicing</a></h2>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">-->
+<!--            <div class="listing-item">-->
+<!--              <div class="listing-image">-->
+<!--                <img src="{% static 'dashboard/images/img_3.jpg' %}" alt="Image" class="img-fluid">-->
+<!--              </div>-->
+<!--              <div class="listing-item-content">-->
+<!--                <a class="px-3 mb-3 category bg-primary" href="#">$180.00</a>-->
+<!--                <h2 class="mb-1"><a href="trip-single.html">Temporibus aperiam</a></h2>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">-->
+<!--            <div class="listing-item">-->
+<!--              <div class="listing-image">-->
+<!--                <img src="{% static 'dashboard/images/img_4.jpg' %}" alt="Image" class="img-fluid">-->
+<!--              </div>-->
+<!--              <div class="listing-item-content">-->
+<!--                <a class="px-3 mb-3 category bg-primary" href="#">$600.00</a>-->
+<!--                <h2 class="mb-1"><a href="trip-single.html">Expedita fugiat</a></h2>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">-->
+<!--            <div class="listing-item">-->
+<!--              <div class="listing-image">-->
+<!--                <img src="{% static 'dashboard/images/img_5.jpg' %}" alt="Image" class="img-fluid">-->
+<!--              </div>-->
+<!--              <div class="listing-item-content">-->
+<!--                <a class="px-3 mb-3 category bg-primary" href="#">$330.00</a>-->
+<!--                <h2 class="mb-1"><a href="trip-single.html">Consectetur adipisicing</a></h2>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">-->
+<!--            <div class="listing-item">-->
+<!--              <div class="listing-image">-->
+<!--                <img src="{% static 'dashboard/images/img_6.jpg' %}" alt="Image" class="img-fluid">-->
+<!--              </div>-->
+<!--              <div class="listing-item-content">-->
+<!--                <a class="px-3 mb-3 category bg-primary" href="#">$450.00</a>-->
+<!--                <h2 class="mb-1"><a href="trip-single.html">Consectetur Amet</a></h2>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+        </div>
+
+      </div>
+    </div>
+
+
+
+
+
+
+    <footer class="site-footer bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3">
+            <h2 class="footer-heading mb-3">Instagram</h2>
+            <div class="row">
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_1.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_2.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_3.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_4.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_5.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+              <div class="col-4 gal_col">
+                <a href="#"><img src="{% static 'dashboard/images/insta_6.jpg' %}" alt="Image" class="img-fluid"></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8 ml-auto">
+            <div class="row">
+              <div class="col-lg-6 ml-auto">
+                <h2 class="footer-heading mb-4">Quick Links</h2>
+                <ul class="list-unstyled">
+                  <li><a href="#">About Us</a></li>
+                  <li><a href="#">Testimonials</a></li>
+                  <li><a href="#">Terms of Service</a></li>
+                  <li><a href="#">Privacy</a></li>
+                  <li><a href="#">Contact Us</a></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <h2 class="footer-heading mb-4">Newsletter</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt odio iure animi ullam quam, deleniti rem!</p>
+                <form action="#" class="d-flex" class="subscribe">
+                  <input type="text" class="form-control mr-3" placeholder="Email">
+                  <input type="submit" value="Send" class="btn btn-primary">
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="row pt-5 mt-5 text-center">
+          <div class="col-md-12">
+            <div class="border-top pt-5">
+              <p>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" >Colorlib</a>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+
+    </div>
+
+    <script src="{% static 'dashboard/js/jquery-3.3.1.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery-migrate-3.0.0.js' %}"></script>
+    <script src="{% static 'dashboard/js/popper.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.sticky.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.waypoints.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.animateNumber.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.fancybox.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.stellar.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% static 'dashboard/js/bootstrap-datepicker.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'dashboard/js/aos.js' %}"></script>
+
+    <script src="{% static 'dashboard/js/main.js' %}"></script>
+
+  </body>
+
+</html>
+

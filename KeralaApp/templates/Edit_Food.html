@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+   <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+<div class="form-container">
+  <h2>Category</h2>
+    <form method="post" action="{% url 'update_food' taste_id=food.id %}" enctype="multipart/form-data">
+
+      {% csrf_token %}
+    <label for="name">Food Name</label>
+    <input type="text" id="name" name="f_name" placeholder="Name" value="{{food.Food_Name}}">
+
+
+<label for="category">Food Category</label>
+        <select  class="form-control" id="category" name="f_cat" placeholder="Category">
+            <option>Select Foods</option>
+            {% for i in Foods %}
+            <option value="{{ i.Category_Food }}">{{ i.Category_Food }}</option>
+        {% endfor %}
+        </select>
+
+
+<!--    <input type="text" id="category" name="f_cat" placeholder="Category">-->
+
+    <label for="desc">Description</label>
+    <textarea id="desc" name="f_des" rows="3" placeholder="Description">{{food.Food_Description}}</textarea>
+
+      <label for="fimage">Food Image</label>
+    <input type="file" id="fimage" name="f_img" placeholder="Upload food image" value="{{food.Food_Image}}"  >
+
+
+
+
+    <button type="submit">Submit</button>
+
+
+
+
+  </form>
+</div>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+     {% for i in messages %}
+          {% if i.tags == 'success' %}
+               <script>
+                   swal('{{i}}','','success')
+               </script>
+          {% elif i.tags == 'warning' %}
+               <script>
+                   swal('{{i}}','','warning')
+               </script>
+          {% elif i.tags == 'info' %}
+               <script>
+                   swal('{{i}}','','info')
+               </script>
+          {% else %}
+               <script>
+                   swal('{{i}}','','error')
+               </script>
+          {% endif %}
+     {% endfor %}
+{% endif %}
+
+</body>
+</html>
+{% endblock %}

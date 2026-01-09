@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Registration Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- MATERIAL DESIGN ICONIC FONT -->
+    <link rel="stylesheet" href="{% static 'signup/fonts/material-design-iconic-font/css/material-design-iconic-font.min.css' %}">
+
+    <!-- STYLE CSS -->
+    <link rel="stylesheet" href="{% static 'signup/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="inner">
+
+        <!-- FORM SECTION -->
+        <form method="post" action="{% url 'save_signup' %}" name="mypassword" onsubmit="password_validation()">
+            {% csrf_token %}
+            <h3>Register Here</h3>
+
+            <div class="form-wrapper">
+                <label class="label-input">User Name</label>
+                <input type="text" class="form-control" name="u_name">
+            </div>
+
+            <div class="form-wrapper">
+                <label class="label-input">Email ID</label>
+                <input type="email" class="form-control" name="u_email">
+            </div>
+
+            <div class="form-wrapper">
+                <label class="label-input">Password</label>
+                <input type="password" class="form-control" name="u_password">
+            </div>
+
+            <div class="form-wrapper">
+                <label class="label-input">Confirm Password</label>
+                <input type="password" class="form-control" name="u_c_password">
+            </div>
+
+            <button type="submit">Sign Up</button><br><br><br>
+              <div class="text-center p-t-115">
+						<span class="txt1">
+							Already have an account?
+						</span>
+
+						<a class="txt2" href="{% url 'sign_in' %}">
+							Sign In
+						</a>
+					</div>
+
+        </form>
+         <script>
+            function password_validation(){
+                p1=document.mypassword.u_password.value;
+                p2=document.mypassword.u_c_password.value;
+                if (p1==""){
+                    alert("Password can't be null..!")
+                }
+                else if(p2==""){
+                    alert("Confirm password can't be null..!")
+                }
+                else if(p1.length<6){
+                    alert("Password must contain atleast 6 characters..! ")
+                }
+                else if (p1==p2){
+                    return true;
+                }
+                else{
+                    alert("Password doesn't match..!")
+                }
+
+            }
+        </script>
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+     {% for i in messages %}
+          {% if i.tags == 'success' %}
+               <script>
+                   swal('{{i}}','','success')
+               </script>
+          {% elif i.tags == 'warning' %}
+               <script>
+                   swal('{{i}}','','warning')
+               </script>
+          {% elif i.tags == 'info' %}
+               <script>
+                   swal('{{i}}','','info')
+               </script>
+          {% else %}
+               <script>
+                   swal('{{i}}','','error')
+               </script>
+          {% endif %}
+     {% endfor %}
+{% endif %}
+
+
+
+        <!-- IMAGE SECTION -->
+        <div class="image-holder">
+            <img src="{% static 'signup/images/img.jpg' %}" alt="" height="550px">
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'signup/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'signup/js/main.js' %}"></script>
+
+</body>
+</html>
